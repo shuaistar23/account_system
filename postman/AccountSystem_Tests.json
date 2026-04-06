@@ -1,0 +1,397 @@
+{
+  "info": {
+    "_postman_id": "877ba06c-7a74-4321-95c9-9f9fc4d24bb1",
+    "name": "AccountSystem Tests",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "53749976"
+  },
+  "item": [
+    {
+      "name": "开户",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"开户成功\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "    const jsonData = pm.response.json();\r",
+              "    pm.expect(jsonData.code).to.eql(200);\r",
+              "    pm.environment.set(\"accountId1\", jsonData.data);\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"userId\": 100,\r\n    \"accountType\": \"SAVING\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/account/open",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "account",
+            "open"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "充值成功",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"充值成功\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "    const jsonData = pm.response.json();\r",
+              "    pm.expect(jsonData.code).to.eql(200);\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"tradeNo\": \"recharge-{{$timestamp}}\",\r\n    \"accountId\": 1,\r\n    \"amount\": 100\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/account/recharge",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "account",
+            "recharge"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "转账成功",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"转账成功\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "    const jsonData = pm.response.json();\r",
+              "    pm.expect(jsonData.code).to.eql(200);\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"tradeNo\": \"transfer-{{$timestamp}}\",\r\n    \"outAccountId\": 1,\r\n    \"inAccountId\": 2,\r\n    \"amount\": 50\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/account/transfer",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "account",
+            "transfer"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "余额不足转账",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"余额不足\", function () {\r",
+              "    pm.response.to.have.status(400);\r",
+              "    const jsonData = pm.response.json();\r",
+              "    pm.expect(jsonData.msg).to.include(\"余额不足\");\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"tradeNo\": \"no-money-{{$timestamp}}\",\r\n    \"outAccountId\": 1,\r\n    \"inAccountId\": 2,\r\n    \"amount\": 9999999\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/account/transfer",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "account",
+            "transfer"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "查询流水",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"查询流水成功\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "    const jsonData = pm.response.json();\r",
+              "    pm.expect(jsonData.code).to.eql(200);\r",
+              "    pm.expect(jsonData.data.records).to.be.an('array');\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "method": "GET",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/account/transactions?accountId=1&page=1&size=5",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "account",
+            "transactions"
+          ],
+          "query": [
+            {
+              "key": "accountId",
+              "value": "1"
+            },
+            {
+              "key": "page",
+              "value": "1"
+            },
+            {
+              "key": "size",
+              "value": "5"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "日终对账",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"对账成功\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "    const jsonData = pm.response.json();\r",
+              "    pm.expect(jsonData.code).to.eql(200);\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"date\": \"2026-04-04\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/reconciliation/daily",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "reconciliation",
+            "daily"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "重复转账-首次成功",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"首次转账成功\", function () {\r",
+              "    // 成功 → 断言 HTTP 200\r",
+              "    pm.response.to.have.status(200);\r",
+              "    \r",
+              "    const jsonData = pm.response.json();\r",
+              "    // 业务码 200\r",
+              "    pm.expect(jsonData.code).to.eql(200);\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"tradeNo\": \"DUPLICATE-TEST-995\",\r\n    \"outAccountId\": 1,\r\n    \"inAccountId\": 2,\r\n    \"amount\": 10\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/account/transfer",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "account",
+            "transfer"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "重复转账-被拦截",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"重复交易被拦截\", function () {\r",
+              "    // 失败 → 断言 HTTP 200（你的后端永远200）\r",
+              "    pm.response.to.have.status(200);\r",
+              "    \r",
+              "    const jsonData = pm.response.json();\r",
+              "    // 业务码 400\r",
+              "    pm.expect(jsonData.code).to.eql(400);\r",
+              "    // 提示语包含\"重复\"\r",
+              "    pm.expect(jsonData.msg).to.include(\"重复\");\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"tradeNo\": \"DUPLICATE-TEST-995\",\r\n    \"outAccountId\": 1,\r\n    \"inAccountId\": 2,\r\n    \"amount\": 10\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/account/transfer",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "account",
+            "transfer"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
